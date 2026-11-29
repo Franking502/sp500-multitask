@@ -1,0 +1,26 @@
+[project]
+name = "sp500-multitask"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "arch>=9.0.0",
+    "exchange-calendars>=4.13.3",
+    "gymnasium>=1.4.0",
+    "ipykernel>=6.0",
+    "joblib>=1.6.0",
+    "jupyterlab>=4.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.1",
+    "requests>=2.34.2",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.18.1",
+    "stable-baselines3>=2.9.2",
+    "statsmodels>=0.15.0",
+    "torch>=2.15.0",
+    "xgboost>=3.4.1",
+]
+
+[tool.uv]
+# 本项目是代码/Notebook 仓库，不作为可安装包构建；uv sync 只同步依赖环境。
+package = false

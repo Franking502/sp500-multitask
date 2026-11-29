@@ -14,6 +14,7 @@
 
 ```
 sp500-multitask/
+├─main.py
 ├─data
 ├─reports
 │  ├─0_DataPreprocessing
@@ -30,6 +31,200 @@ sp500-multitask/
     ├─4_Long-termBenefits
     └─5_VolatilityModelingAndForecasting
 ```
+
+### 环境准备
+
+```powershell
+uv sync
+```
+
+首次运行会创建 `.venv`、准备 Python 3.13 并安装全部依赖。之后可以：
+
+- 直接使用 `uv run python ...`（推荐，不需要激活环境）；
+- 或先激活虚拟环境：
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python ...
+```
+
+### 一键运行（推荐）
+
+根目录的 `main.py` 会按顺序调用 1–5 模块，并汇总结果：
+
+```powershell
+# 运行全部模块（约 3 分钟，模块 4 的 RL 训练最慢）
+uv run python main.py
+
+# 跳过模块 4
+uv run python main.py --skip-heavy
+
+# 只运行指定模块
+uv run python main.py --modules 1 2 3
+
+# 模块 1 评估 20 日
+uv run python main.py --modules 1 --horizon 20
+
+# 显示子进程完整输出
+uv run python main.py --modules 4 --verbose
+```
+
+- 模块 3 依赖模块 2 的 `reports/2_RiseFallForecast/signals/test_signals.csv`，缺失时会自动补跑模块 2；
+- 模块 4 包含 Q-Learning / PPO 训练，结果有随机性，耗时约 2 分钟；
+- 运行汇总写入 `reports/run_summary.md`。
+
+### 模块 0：数据预处理与特征工程
+
+```powershell
+# 清洗、划分、生成 5 张 EDA 图并导出 sp500_clean.csv
+uv run python src/0_DataPreprocessing/DataPreprocessing.py
+
+# 只做清洗和划分，不画图、不导出
+uv run python src/0_DataPreprocessing/DataPreprocessing.py --no-eda --no-export
+
+# 自定义输入、图片目录、清洗数据目录
+uv run python src/0_DataPreprocessing/DataPreprocessing.py --csv data/SP500_daily.csv --outcome src/0_DataPreprocessing/Outcome --processed data/processed
+
+# 生成特征表 sp500_features.csv
+uv run python src/0_DataPreprocessing/DataDescription.py
+
+# 只打印特征，不写文件
+uv run python src/0_DataPreprocessing/DataDescription.py --no-save
+```
+
+输出：
+
+- `data/processed/sp500_clean.csv`
+- `data/processed/sp500_features.csv`
+- `src/0_DataPreprocessing/Outcome/*.png`
+
+### 模块 1：时间序列分析
+
+```powershell
+# 5 日、测试集：写 metrics.json
+uv run python src/1_TimeSerialAnalyze/EvaluateForecastMetrics.py --horizon 5 --split test --output reports/1_TimeSerialAnalyze/metrics.json
+
+# 20 日（较慢）
+uv run python src/1_TimeSerialAnalyze/EvaluateForecastMetrics.py --horizon 20 --split test --output reports/1_TimeSerialAnalyze/metrics_20d.json
+
+# 验证集
+uv run python src/1_TimeSerialAnalyze/EvaluateForecastMetrics.py --horizon 5 --split val --output reports/1_TimeSerialAnalyze/metrics_val.json
+
+# Naive / LSTM 的百分比误差
+uv run python src/1_TimeSerialAnalyze/EvaluatePercentageErrors.py
+
+# 课堂指定窗口预测：截止日 开始日 结束日
+uv run python src/1_TimeSerialAnalyze/ClassroomForecast.py 2026-11-13 2026-11-16 2026-11-20
+
+# 日期对齐回归测试
+uv run python -m unittest discover -s src/1_TimeSerialAnalyze/tests -v
+```
+
+输出：
+
+- `reports/1_TimeSerialAnalyze/metrics*.json`
+- `reports/1_TimeSerialAnalyze/test_percentage_errors.json`
+- `reports/1_TimeSerialAnalyze/forecast_window.csv`
+
+Notebook：
+
+```powershell
+uv run jupyter lab src/1_TimeSerialAnalyze/TimeSeriesAnalysis.ipynb
+```
+
+### 模块 2：涨跌预测
+
+```powershell
+# 默认读取 data/processed/sp500_features.csv，写入 reports/2_RiseFallForecast/
+uv run python src/2_RiseFallForecast/RiseFallForecast.py
+
+# 自定义输入和输出目录
+uv run python src/2_RiseFallForecast/RiseFallForecast.py --input data/processed/sp500_features.csv --output-dir reports/2_RiseFallForecast
+```
+
+输出：
+
+- `reports/2_RiseFallForecast/metrics/test_metrics.csv`
+- `reports/2_RiseFallForecast/signals/test_signals.csv`
+- `reports/2_RiseFallForecast/figures/`
+
+Notebook 使用相对路径，需要从模块目录启动：
+
+```powershell
+cd src/2_RiseFallForecast
+uv run jupyter lab rise_fall_forecast.ipynb
+cd ..\..
+```
+
+### 模块 3：交易策略回测
+
+先运行模块 2，确保信号文件存在。
+
+```powershell
+# 指标、持仓、交易明细
+uv run python src/3_TradingStrategy_Backtesting/EvaluateStrategyMetrics.py
+
+# 回测配图
+uv run python src/3_TradingStrategy_Backtesting/PlotPresentationFigures.py
+
+# 自定义输出目录
+uv run python src/3_TradingStrategy_Backtesting/EvaluateStrategyMetrics.py --output-dir reports/3_TradingStrategy_Backtesting
+uv run python src/3_TradingStrategy_Backtesting/PlotPresentationFigures.py --output-dir reports/3_TradingStrategy_Backtesting
+```
+
+输出：
+
+- `reports/3_TradingStrategy_Backtesting/metrics/test_metrics.json`
+- `reports/3_TradingStrategy_Backtesting/positions/*.csv`
+- `reports/3_TradingStrategy_Backtesting/*.png`
+
+### 模块 4：长期收益（Q-Learning + PPO）
+
+推荐直接用统一入口，它会自动进入模块目录，避免相对路径问题：
+
+```powershell
+uv run python main.py --modules 4
+```
+
+也可以手动进入模块目录运行：
+
+```powershell
+Push-Location src/4_Long_termBenefits
+uv run python run.py
+Pop-Location
+```
+
+`run.py` 的 `OUT_DIR` 是相对路径 `../../reports/4_Long-termBenefits`，所以不要在项目根目录直接执行该脚本。
+
+输出：
+
+- `reports/4_Long-termBenefits/test_metrics.csv`
+- `reports/4_Long-termBenefits/best_ppo.zip`
+- `reports/4_Long-termBenefits/*.png`
+
+注意：PPO 训练有随机性，不同次运行的累计收益/夏普可能不同；Q-Learning 与 Buy & Hold 基本稳定。
+
+### 模块 5：波动率建模与预测
+
+```powershell
+# 完整流程：GARCH/EGARCH/GJR-GARCH + 滚动预测 + 回测 + 图
+uv run python src/5_VolatilityModelingAndForecasting/run_analysis.py
+
+# 更频繁地重估参数
+uv run python src/5_VolatilityModelingAndForecasting/run_analysis.py --refit-every 5
+
+# 只建模和预测，不跑回测、不画图
+uv run python src/5_VolatilityModelingAndForecasting/run_analysis.py --no-backtest --no-plots
+
+# 自定义数据与输出目录
+uv run python src/5_VolatilityModelingAndForecasting/run_analysis.py --csv data/processed/sp500_clean.csv --outcome src/5_VolatilityModelingAndForecasting/Outcome
+```
+
+输出：
+
+- `src/5_VolatilityModelingAndForecasting/Outcome/summary.md`
+- `src/5_VolatilityModelingAndForecasting/Outcome/forecast_metrics.csv`
+- `src/5_VolatilityModelingAndForecasting/Outcome/*.png`
 
 ---
 

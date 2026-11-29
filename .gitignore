@@ -1,0 +1,23 @@
+# Python
+.venv/
+.venv.bak/
+.venv-verify/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Notebook
+.ipynb_checkpoints/
+
+# uv
+.uv-cache/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local backups during environment migration
+.setup-backup/
