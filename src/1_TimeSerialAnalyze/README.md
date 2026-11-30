@@ -35,9 +35,9 @@
 
 ## 运行方法
 
-本次实验环境为 Python 3.12，主要依赖 NumPy、pandas、PyTorch、XGBoost、Matplotlib 和 exchange-calendars。运行 Notebook 还需要 Jupyter 内核。请选择已经安装这些依赖的 Python 解释器或内核；脚本使用 CPU 训练。
+本次实验环境为 Python 3.13，主要依赖 NumPy、pandas、PyTorch、XGBoost、Matplotlib 和 exchange-calendars。在项目根目录执行 `uv sync` 后，JupyterLab / ipykernel 也已包含在虚拟环境中；脚本使用 CPU 训练。
 
-所有终端命令均在**项目根目录**执行，即 `data/`、`src/`、`reports/` 所在目录。推荐先打开 Notebook，从上到下运行；20 日实验需要逐窗口重训，耗时较长。
+所有终端命令均在**项目根目录**执行，即 `data/`、`src/`、`reports/` 所在目录。以下 `python` 命令默认已激活根目录 `.venv`；未激活时把 `python` 换成 `uv run python`。推荐先打开 Notebook，从上到下运行；20 日实验需要逐窗口重训，耗时较长。
 
 ### 验证与测试
 
@@ -99,7 +99,7 @@ MAPE 是每条绝对误差除以对应真实点位后取平均。LSTM 在当前�
 ## 日期对齐修正与待完成项
 
 - 已修正缺失日对训练标签和 LSTM 输入的影响：按 NYSE 交易日历排除不连续跨度，三种方法使用同一批有效评估窗口。原始数据不补填，参数保持不变，模型与结果已重新生成。
-- 本地尚无 `pyproject.toml` 和 `uv.lock`，课程要求的 `uv sync` 环境需要在团队仓库中确认或补齐。
+- 环境已统一到根目录 `pyproject.toml` / `uv.lock`，在项目根目录执行 `uv sync` 即可完成配置。
 - 老师指定的正式窗口尚未公布，最终预测 CSV 需在窗口确定后生成；现有测试只覆盖 5 日和 20 日预测。
 
 上传 GitHub 时保留代码、Notebook、报告、图片、结果及演示模型，按团队约定共享输入数据。`__pycache__/`、虚拟环境和临时缓存不纳入版本控制。

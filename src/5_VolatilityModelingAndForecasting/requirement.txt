@@ -1,6 +1,7 @@
-# 5_VolatilityModelingAndForecasting 依赖清单
-# 安装：pip install -r src/5_VolatilityModelingAndForecasting/requirement.txt
-# 环境：Python >= 3.10（本项目在 Python 3.13 上验证）
+# 5_VolatilityModelingAndForecasting 依赖清单（根目录 pyproject.toml / uv.lock 已包含这些依赖）
+# 推荐在项目根目录执行：uv sync
+# 本文件仅作为依赖清单参考
+# 环境：Python >= 3.13（项目根环境）
 
 # GARCH 族模型（拟合、滚动预测、多步模拟）
 arch==9.0.0

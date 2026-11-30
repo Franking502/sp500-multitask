@@ -7,7 +7,7 @@ This module predicts whether the index will close higher on the next trading day
 From the repository root, run:
 
 ```sh
-uv run --locked --project src/2_RiseFallForecast python src/2_RiseFallForecast/RiseFallForecast.py
+uv run --locked python src/2_RiseFallForecast/RiseFallForecast.py
 ```
 
 The script finds `data/processed/sp500_features.csv` relative to its own location. It writes the metrics, figures, selected model and signals under `reports/2_RiseFallForecast/`. The final handoff file is `reports/2_RiseFallForecast/signals/test_signals.csv`. To supply another feature CSV or results directory, pass `--input` or `--output-dir` after the script name.
@@ -21,7 +21,7 @@ import subprocess
 repo_root = Path(__file__).resolve().parent
 module = "src/2_RiseFallForecast"
 subprocess.run(
-    ["uv", "run", "--locked", "--project", module, "python", f"{module}/RiseFallForecast.py"],
+    ["uv", "run", "--locked", "python", f"{module}/RiseFallForecast.py"],
     cwd=repo_root,
     check=True,
 )
@@ -30,13 +30,14 @@ signals_file = repo_root / "reports/2_RiseFallForecast/signals/test_signals.csv"
 
 ## Run the notebook
 
-From the repository root, run the following commands with `uv` installed. The module uses Python 3.12.
+From the repository root, run `uv sync` once to create the shared Python 3.13 environment, then:
 
 ```sh
 cd src/2_RiseFallForecast
-uv sync --locked
 uv run jupyter lab rise_fall_forecast.ipynb
 ```
+
+The notebook resolves `../../data` and `../../reports` relative to the current directory, so start Jupyter from this module directory.
 
 In JupyterLab, choose **Restart Kernel and Run All Cells**. The notebook reads [the shared feature table](../../data/processed/sp500_features.csv) and uses its chronological `segment` assignments. Within each segment, the label is 1 if the next close is higher and 0 if it is equal or lower. The last row of each segment is dropped because its next close lies outside that segment.
 

@@ -14,21 +14,21 @@
 ## 快速开始
 
 ```bash
-# 1) 安装依赖（arch 是新增依赖，其余已随项目安装）
-pip install -r src/5_VolatilityModelingAndForecasting/requirement.txt
+# 1) 在项目根目录同步环境（含 arch）
+uv sync
 
 # 2) 全流程（约 35 秒）
-python src/5_VolatilityModelingAndForecasting/run_analysis.py
+uv run python src/5_VolatilityModelingAndForecasting/run_analysis.py
 
 # 常用参数
-python src/5_VolatilityModelingAndForecasting/run_analysis.py \
+uv run python src/5_VolatilityModelingAndForecasting/run_analysis.py \
     --refit-every 5 --target-vol 0.12 --w-max 1.0 --cost 0.001
 ```
 
 ```bash
-python .../run_analysis.py --no-backtest   # 只做建模、预测与评价
-python .../run_analysis.py --no-plots      # 不画图
-python .../run_analysis.py --csv path.csv  # 换数据（需含 Date、Close）
+uv run python src/5_VolatilityModelingAndForecasting/run_analysis.py --no-backtest   # 只做建模、预测与评价
+uv run python src/5_VolatilityModelingAndForecasting/run_analysis.py --no-plots      # 不画图
+uv run python src/5_VolatilityModelingAndForecasting/run_analysis.py --csv path.csv  # 换数据（需含 Date、Close）
 ```
 
 ## 目录
@@ -108,11 +108,7 @@ r_t^strat = w_t · r_t − 0.001 · |w_t − w_{t-1}|
 
 ## 依赖
 
-依赖清单见 `requirement.txt`，一条命令安装：
-
-```bash
-pip install -r src/5_VolatilityModelingAndForecasting/requirement.txt
-```
+依赖统一由根目录 `pyproject.toml` / `uv.lock` 管理，在项目根目录执行 `uv sync` 即可。同目录的 `requirement.txt` 仅保留为依赖清单参考，不需要单独安装。
 
 - `arch==9.0.0`：GARCH / EGARCH / GJR-GARCH 的拟合与预测（本项目新增依赖）；
 - `numpy` / `pandas` / `scipy` / `statsmodels` / `matplotlib`：项目已使用；

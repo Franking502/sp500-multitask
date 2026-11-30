@@ -12,13 +12,14 @@
 
 用法
 ----
-    python run_analysis.py                     # 全流程
-    python run_analysis.py --refit-every 5     # 更频繁地重估参数
-    python run_analysis.py --no-backtest       # 只做建模与预测评价
+    在项目根目录执行：
+    uv run python src/5_VolatilityModelingAndForecasting/run_analysis.py
+    uv run python src/5_VolatilityModelingAndForecasting/run_analysis.py --refit-every 5
+    uv run python src/5_VolatilityModelingAndForecasting/run_analysis.py --no-backtest
 
 依赖
 ----
-    pip install -r requirement.txt
+    在项目根目录执行：uv sync
 """
 
 from __future__ import annotations

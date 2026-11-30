@@ -16,7 +16,6 @@ DATA_DIR = PROJECT_ROOT / "data"
 CLEAN_CSV = DATA_DIR / "processed" / "sp500_clean.csv"
 RAW_CSV = DATA_DIR / "SP500_daily.csv"
 OUTCOME_DIR = MODULE_DIR / "Outcome"
-REQUIREMENT_FILE = MODULE_DIR / "requirement.txt"
 
 # ---- 时间划分（本模块按日历划分，与模块 0 的 70/15/15 比例划分不同） ----
 TRAIN_END = "2018-12-31"
@@ -76,17 +75,14 @@ MODEL_KEYS: tuple[str, ...] = tuple(spec.key for spec in MODEL_SPECS)
 def ensure_arch_available() -> None:
     """检查 arch 是否可导入；缺失时给出明确的安装提示。
 
-    依赖清单见同目录 ``requirement.txt``：
+    依赖由根目录 ``pyproject.toml`` / ``uv.lock`` 管理，在项目根目录执行：
 
-        pip install -r src/5_VolatilityModelingAndForecasting/requirement.txt
+        uv sync
     """
     try:
         import arch  # noqa: F401
     except ImportError as exc:
         raise ImportError(
-            "缺少 arch 依赖（GARCH 族模型需要）。请执行：\n"
-            "    pip install -r "
-            f'"{REQUIREMENT_FILE}"\n'
-            "或：\n"
-            "    pip install arch==9.0.0"
+            "缺少 arch 依赖（GARCH 族模型需要）。请在项目根目录执行：\n"
+            "    uv sync"
         ) from exc
