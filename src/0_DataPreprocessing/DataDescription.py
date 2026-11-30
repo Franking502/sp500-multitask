@@ -40,8 +40,7 @@ import pandas as pd
 
 TRADING_DAYS_PER_YEAR = 252
 
-PACKAGE_DIR = Path(__file__).resolve().parent
-PROJECT_ROOT = PACKAGE_DIR.parents[1]
+PROJECT_ROOT = Path(".")
 DEFAULT_RAW_CSV = PROJECT_ROOT / "data" / "SP500_daily.csv"
 DEFAULT_CLEAN_CSV = PROJECT_ROOT / "data" / "processed" / "sp500_clean.csv"
 DEFAULT_FEATURE_CSV = PROJECT_ROOT / "data" / "processed" / "sp500_features.csv"

@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """波动率建模模块的全局配置：路径、切分点、模型规格、回测参数。
 
-所有相对路径都基于本文件位置解析，因此在任何工作目录下运行都成立。
-模块内不修改仓库其他目录，输出统一写到 ``Outcome/``。
+所有路径均相对项目根目录，命令需在项目根目录执行。
+输出统一写到 ``reports/5_VolatilityModelingAndForecasting/``。
 """
 
 from __future__ import annotations
@@ -10,12 +10,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-MODULE_DIR = Path(__file__).resolve().parent
-PROJECT_ROOT = MODULE_DIR.parents[1]
+PROJECT_ROOT = Path(".")
 DATA_DIR = PROJECT_ROOT / "data"
 CLEAN_CSV = DATA_DIR / "processed" / "sp500_clean.csv"
 RAW_CSV = DATA_DIR / "SP500_daily.csv"
-OUTCOME_DIR = MODULE_DIR / "Outcome"
+OUTCOME_DIR = PROJECT_ROOT / "reports" / "5_VolatilityModelingAndForecasting"
 
 # ---- 时间划分（本模块按日历划分，与模块 0 的 70/15/15 比例划分不同） ----
 TRAIN_END = "2018-12-31"

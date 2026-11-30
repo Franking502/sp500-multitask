@@ -8,7 +8,7 @@
    只对真正的断档做前向填充并打上 ``is_filled`` 标记；
 3. 计算对数收益率、简单收益率、累计对数收益、回撤等派生列；
 4. 按时间顺序划分训练 / 验证 / 测试集（严禁随机打乱）；
-5. 输出 5 张英文标注的 EDA 图到 ``src/0_DataPreprocessing/Outcome``。
+5. 输出 5 张英文标注的 EDA 图到 ``reports/0_DataPreprocessing``。
 
 对外接口
 --------
@@ -45,10 +45,9 @@ from matplotlib.ticker import FuncFormatter, NullLocator
 
 TRADING_DAYS_PER_YEAR = 252
 
-PACKAGE_DIR = Path(__file__).resolve().parent
-PROJECT_ROOT = PACKAGE_DIR.parents[1]
+PROJECT_ROOT = Path(".")
 DEFAULT_CSV = PROJECT_ROOT / "data" / "SP500_daily.csv"
-DEFAULT_OUTCOME = PACKAGE_DIR / "Outcome"
+DEFAULT_OUTCOME = PROJECT_ROOT / "reports" / "0_DataPreprocessing"
 DEFAULT_PROCESSED = PROJECT_ROOT / "data" / "processed"
 
 PRICE_COLS = ["Open", "High", "Low", "Close"]
@@ -197,7 +196,7 @@ class DataPreprocessor:
     csv_path:
         原始 CSV 路径，需包含 ``Date, Open, High, Low, Close, Volume`` 六列。
     outcome_dir:
-        EDA 图片输出目录，默认 ``src/0_DataPreprocessing/Outcome``。
+        EDA 图片输出目录，默认 ``reports/0_DataPreprocessing``。
     max_holiday_gap:
         连续缺失的工作日数量不超过该阈值时视为节假日休市（不填充）；
         超过则视为数据断档，做前向填充。
@@ -976,7 +975,7 @@ class EDAReporter:
             "",
             f"- 样本区间：{metrics['start']} ~ {metrics['end']}"
             f"（{metrics['n_obs']:,} 个交易日，约 {metrics['years']} 年）",
-            "- 图表均在 `Outcome/` 目录，图中文字为英文，可直接放入报告。",
+            "- 图表均在 `reports/0_DataPreprocessing/` 目录，图中文字为英文，可直接放入报告。",
             "",
             "| 指标 | 数值 |",
             "| --- | --- |",

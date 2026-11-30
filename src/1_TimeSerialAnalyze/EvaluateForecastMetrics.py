@@ -18,7 +18,7 @@ from ForecastModels import (
 
 
 def load_data(folder=None):
-    folder = Path(folder) if folder is not None else Path(__file__).resolve().parents[2] / "data/processed"
+    folder = Path(folder) if folder is not None else Path("data/processed")
     data = pd.read_csv(folder / "sp500_features.csv", usecols=FIELDS + FEATURES, parse_dates=["Date"])
     clean = pd.read_csv(folder / "sp500_clean.csv", usecols=FIELDS, parse_dates=["Date"])
     if not data.Date.is_monotonic_increasing or not data.Date.is_unique:

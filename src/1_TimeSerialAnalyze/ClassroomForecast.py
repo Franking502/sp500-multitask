@@ -14,8 +14,8 @@ from ForecastModels import (
     fit_model, load_model, predict_closes, save_model,
 )
 
-ROOT = Path(__file__).resolve().parents[2]
-MODEL_DIR = Path(__file__).resolve().parent / "models"
+ROOT = Path(".")
+MODEL_DIR = ROOT / "reports/1_TimeSerialAnalyze/models"
 DEFAULT_OUTPUT = ROOT / "reports/1_TimeSerialAnalyze/forecast_window.csv"
 
 
@@ -43,7 +43,7 @@ def forecast_window(cutoff, start, end, *, model_path=None, output=DEFAULT_OUTPU
     horizon = max(SHORT_HORIZON, targets[-1][0])
     checkpoint = Path(model_path) if model_path is not None else MODEL_DIR / f"lstm_{origin:%Y%m%d}_{horizon}day.pt"
     output = Path(output)
-    if output.resolve() == checkpoint.resolve():
+    if output == checkpoint:
         raise ValueError("The model and CSV output paths must differ.")
 
     if model_path is None:

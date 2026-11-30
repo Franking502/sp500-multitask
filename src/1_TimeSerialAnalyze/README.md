@@ -31,7 +31,7 @@
 | [PlotForecastMAE.py](PlotForecastMAE.py) | 使用已记录的 MAE 绘制改善比例柱状图和逐步长热力图。 |
 | [PlotPresentationFigures.py](PlotPresentationFigures.py) | 生成数据趋势、模型结构和评估时间轴三张配图。 |
 | [tests/test_calendar_alignment.py](tests/test_calendar_alignment.py) | 六项日期对齐与模型版本回归检查。 |
-| [models/](models/) | 保存课堂预测模型；当前已有一个 5 日演示模型。 |
+| [reports/1_TimeSerialAnalyze/models/](../../reports/1_TimeSerialAnalyze/models/) | 保存课堂预测模型；当前已有一个 5 日演示模型。 |
 
 ## 运行方法
 
@@ -75,7 +75,7 @@ python src/1_TimeSerialAnalyze/ClassroomForecast.py 2026-11-13 2026-11-16 2026-1
 
 默认使用截止日及以前的全部历史重新训练，并保存：
 
-- 模型：`src/1_TimeSerialAnalyze/models/lstm_截止日_步长day.pt`，含权重、标准化参数、特征清单和训练配置。
+- 模型：`reports/1_TimeSerialAnalyze/models/lstm_截止日_步长day.pt`，含权重、标准化参数、特征清单和训练配置。
 - [预测 CSV](../../reports/1_TimeSerialAnalyze/forecast_window.csv)：`date`、`step`、`predicted_close` 三列；步长从截止日后的首个交易日起算。
 
 使用 `--model 模型路径` 可加载已有模型，`--output CSV路径` 可另存预测文件。当前日期示例及 CSV 均为 **5 日演示**；正式使用时替换为老师指定的日期，并确保特征表包含截止日记录。

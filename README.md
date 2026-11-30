@@ -83,7 +83,7 @@ uv run python src/0_DataPreprocessing/DataPreprocessing.py
 uv run python src/0_DataPreprocessing/DataPreprocessing.py --no-eda --no-export
 
 # 自定义输入、图片目录、清洗数据目录
-uv run python src/0_DataPreprocessing/DataPreprocessing.py --csv data/SP500_daily.csv --outcome src/0_DataPreprocessing/Outcome --processed data/processed
+uv run python src/0_DataPreprocessing/DataPreprocessing.py --csv data/SP500_daily.csv --outcome reports/0_DataPreprocessing --processed data/processed
 
 # 生成特征表 sp500_features.csv
 uv run python src/0_DataPreprocessing/DataDescription.py
@@ -96,7 +96,7 @@ uv run python src/0_DataPreprocessing/DataDescription.py --no-save
 
 - `data/processed/sp500_clean.csv`
 - `data/processed/sp500_features.csv`
-- `src/0_DataPreprocessing/Outcome/*.png`
+- `reports/0_DataPreprocessing/*.png`
 
 ### 模块 1：时间序列分析
 
@@ -180,21 +180,19 @@ uv run python src/3_TradingStrategy_Backtesting/PlotPresentationFigures.py --out
 
 ### 模块 4：长期收益（Q-Learning + PPO）
 
-推荐直接用统一入口，它会自动进入模块目录，避免相对路径问题：
+推荐直接用统一入口：
 
 ```powershell
 uv run python main.py --modules 4
 ```
 
-也可以手动进入模块目录运行：
+也可以从项目根目录直接运行：
 
 ```powershell
-Push-Location src/4_Long_termBenefits
-uv run python run.py
-Pop-Location
+uv run python src/4_Long_termBenefits/run.py
 ```
 
-`run.py` 的 `OUT_DIR` 是相对路径 `../../reports/4_Long-termBenefits`，所以不要在项目根目录直接执行该脚本。
+`run.py` 的输入数据路径和 `reports/4_Long-termBenefits` 输出路径都相对项目根目录，所有命令均在项目根目录执行。
 
 输出：
 
@@ -217,14 +215,14 @@ uv run python src/5_VolatilityModelingAndForecasting/run_analysis.py --refit-eve
 uv run python src/5_VolatilityModelingAndForecasting/run_analysis.py --no-backtest --no-plots
 
 # 自定义数据与输出目录
-uv run python src/5_VolatilityModelingAndForecasting/run_analysis.py --csv data/processed/sp500_clean.csv --outcome src/5_VolatilityModelingAndForecasting/Outcome
+uv run python src/5_VolatilityModelingAndForecasting/run_analysis.py --csv data/processed/sp500_clean.csv --outcome reports/5_VolatilityModelingAndForecasting
 ```
 
 输出：
 
-- `src/5_VolatilityModelingAndForecasting/Outcome/summary.md`
-- `src/5_VolatilityModelingAndForecasting/Outcome/forecast_metrics.csv`
-- `src/5_VolatilityModelingAndForecasting/Outcome/*.png`
+- `reports/5_VolatilityModelingAndForecasting/summary.md`
+- `reports/5_VolatilityModelingAndForecasting/forecast_metrics.csv`
+- `reports/5_VolatilityModelingAndForecasting/*.png`
 
 ---
 
@@ -313,7 +311,7 @@ uv run python src/5_VolatilityModelingAndForecasting/run_analysis.py --csv data/
 - 验证集、测试集上逐日的 1/5/10 步波动率预测序列；
 - RMSE / MAE / QLIKE 对比表（模型 × 步长 × 数据集，含 RV20 naive 基准）；
 - 波动率目标仓位回测：满仓、模型预测调仓、历史 RV20 调仓三条净值曲线；
-- `Outcome/summary.md`：哪个模型误差最小、调仓是否改善风险指标、诚实结论。
+- `reports/5_VolatilityModelingAndForecasting/summary.md`：哪个模型误差最小、调仓是否改善风险指标、诚实结论。
 
 ---
 
@@ -367,7 +365,7 @@ prep.export_processed()          # 导出 data/processed/sp500_clean.csv（附 s
 
 - 交易日对齐：以工作日日历为基准，≤4 个工作日的缺口视为节假日休市（不填充），
   更长的缺口视为数据断档，前向填充并打 `is_filled` 标记。
-- 生成 5 张英文标注的 EDA 图到 `src/0_DataPreprocessing/Outcome/`：
+- 生成 5 张英文标注的 EDA 图到 `reports/0_DataPreprocessing/`：
   价量时序、收益率分布、滚动波动率、年月收益热力图、最大回撤。
 - 命令行：`python src/0_DataPreprocessing/DataPreprocessing.py`。
 

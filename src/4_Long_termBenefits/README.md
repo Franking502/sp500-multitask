@@ -15,22 +15,19 @@
 ├─ train_ppo.py                    # 基于 Stable-Baselines3 的 PPO 训练与评估
 ├─ plots.py                        # 训练曲线、净值、回撤与收益分布可视化
 ├─ run.py                          # 端到端实验主入口
-└─ outcome/                        # 运行后自动生成的模型、指标与图表
-   ├─ best_ppo.zip                 # 验证集表现最优的 PPO 模型权重
-   ├─ test_metrics.csv             # 测试集各策略核心评估指标汇总表
-   ├─ train_curve.png             # PPO 验证集 Sharpe 训练曲线
-   ├─ long_term_comparison.png    # 测试集累计净值对比图
-   ├─ drawdown.png                 # 测试集动态回撤对比图（%）
-   └─ return_hist.png              # 测试集单步收益率分布直方图（%）
+└─ (代码；输出统一写到 ../../reports/4_Long-termBenefits/)
 ```
 
 
 ## 2. 环境依赖
-使用 Python 3.9+，安装以下核心依赖包：
+
+使用 Python 3.13（项目根目录的统一环境）。在项目根目录执行：
 
 ```bash
-pip install numpy pandas matplotlib gymnasium stable-baselines3
+uv sync
 ```
+
+核心依赖：numpy、pandas、matplotlib、gymnasium、stable-baselines3。
 
 ---
 
@@ -73,30 +70,30 @@ pip install numpy pandas matplotlib gymnasium stable-baselines3
 ### 第一步：生成数据与特征（如尚未生成）
 在项目根目录下依次运行：
 ```bash
-python src/0_DataPreprocessing/DataPreprocessing.py
-python src/0_DataPreprocessing/DataDescription.py
+uv run python src/0_DataPreprocessing/DataPreprocessing.py
+uv run python src/0_DataPreprocessing/DataDescription.py
 ```
 
 ### 第二步：运行强化学习训练、回测与画图
-进入 `run.py` 所在目录（或从根目录指定路径）执行：
+在项目根目录执行：
 ```bash
-python run.py
+uv run python src/4_Long_termBenefits/run.py
 ```
 
 ---
 
 ## 6. 输出结果说明
 
-运行结束后，终端将打印测试集对比表格，同时所有结果保存在 `outcome/` 文件夹中：
+运行结束后，终端将打印测试集对比表格，同时所有结果保存在 `reports/4_Long-termBenefits/` 文件夹中：
 
-| 输出文件                               | 说明 |
-|:-----------------------------------| :--- |
-| `outcome/test_metrics.csv`         | 记录 `PPO`、`Q-Learning`、`Buy & Hold` 的累计收益率、年化 Sharpe 与最大回撤 |
-| `outcome/best_ppo.zip`             | 验证集夏普比率最高的 PPO 模型文件 |
-| `outcome/train_curve.png`          | PPO 每 20,000 步在验证集上的夏普比率变化曲线 |
-| `outcome/long_term_comparison.png` | 测试集三种策略的累计净值对比曲线 |
-| `outcome/drawdown.png`             | 测试集三种策略的动态回撤对比图（%） |
-| `outcome/return_hist.png`          | 测试集三种策略的单步收益率分布直方图（%） |
+| 输出文件 | 说明 |
+|:---|:---|
+| `reports/4_Long-termBenefits/test_metrics.csv` | 记录 `PPO`、`Q-Learning`、`Buy & Hold` 的累计收益率、年化 Sharpe 与最大回撤 |
+| `reports/4_Long-termBenefits/best_ppo.zip` | 验证集夏普比率最高的 PPO 模型文件 |
+| `reports/4_Long-termBenefits/train_curve.png` | PPO 每 20,000 步在验证集上的夏普比率变化曲线 |
+| `reports/4_Long-termBenefits/long_term_comparison.png` | 测试集三种策略的累计净值对比曲线 |
+| `reports/4_Long-termBenefits/drawdown.png` | 测试集三种策略的动态回撤对比图（%） |
+| `reports/4_Long-termBenefits/return_hist.png` | 测试集三种策略的单步收益率分布直方图（%） |
 
 
 ## 7. 注意事项与诚实报告（Limitations）

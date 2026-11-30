@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""绘图层：5 张英文标注图，输出到 ``Outcome/``。
+"""绘图层：5 张英文标注图，输出到 ``reports/5_VolatilityModelingAndForecasting/``。
 
 图 1 条件波动率预测（1 步）与日收益绝对值
 图 2 分步长的 RMSE / MAE 对比（含 naive 基准）

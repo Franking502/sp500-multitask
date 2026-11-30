@@ -9,7 +9,7 @@
 2. 验证集、测试集上逐日的 1/5/10 步波动率预测序列；
 3. RMSE / MAE / QLIKE 对比表（模型 × 步长 × 数据集，含 RV20 naive 基准）；
 4. 波动率目标仓位回测：满仓、模型预测调仓、历史 RV20 调仓三条净值曲线；
-5. `Outcome/summary.md`：哪个模型误差最小、调仓是否改善风险指标、诚实结论。
+5. `reports/5_VolatilityModelingAndForecasting/summary.md`：哪个模型误差最小、调仓是否改善风险指标、诚实结论。
 
 ## 快速开始
 
@@ -44,7 +44,7 @@ uv run python src/5_VolatilityModelingAndForecasting/run_analysis.py --csv path.
 ├─ vol_plots.py        # 5 张英文标注图
 ├─ run_analysis.py     # CLI 主入口
 ├─ requirement.txt     # 依赖清单
-└─ Outcome/            # 图表、CSV、summary.md
+└─ (输出统一写到 ../../reports/5_VolatilityModelingAndForecasting/)
 ```
 
 ## 数据

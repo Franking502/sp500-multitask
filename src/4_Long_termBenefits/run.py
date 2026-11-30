@@ -9,7 +9,7 @@ from LTB_train_PPO import train_ppo, rollout, sharpe
 from LTB_q_learning import run_tabular_q
 from LTB_plots import plot_curves
 
-OUT_DIR = "../../reports/4_Long-termBenefits"
+OUT_DIR = "reports/4_Long-termBenefits"
 COLS = ["log_ret", "ma_ratio_20", "rsi_14", "macd_hist", "vol_21_ann"]
 
 
@@ -34,7 +34,7 @@ def main():
     6. 三条曲线对齐长度 → 算指标（累计收益/Sharpe/最大回撤）→ 存 CSV
     7. 画净值曲线'''
     # ------- 准备工作：读数据 -------
-    ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../"))
+    ROOT_DIR = "."
     data_path = os.path.join(ROOT_DIR, "data/processed/sp500_features.csv")
     df = pd.read_csv(data_path, index_col=0, parse_dates=True)
     print(f"[数据] 已读取: {data_path}  共 {len(df)} 行")

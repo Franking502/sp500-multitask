@@ -13,7 +13,7 @@ from EvaluateForecastMetrics import evaluation_windows, load_data, metrics
 from ForecastModels import atomic_output, fit_model, predict_closes
 
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(".")
 
 
 def load_worker_data():

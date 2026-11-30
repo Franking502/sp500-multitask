@@ -232,7 +232,7 @@ def plot_step_improvement(output=None, results=RESULTS):
 
 
 def main():
-    folder = Path(__file__).resolve().parents[2] / "reports/1_TimeSerialAnalyze"
+    folder = Path("reports/1_TimeSerialAnalyze")
     folder.mkdir(parents=True, exist_ok=True)
     plot_overall_improvement(folder / "overall_mae_improvement.png")
     plot_step_improvement(folder / "step_mae_improvement_heatmap.png")

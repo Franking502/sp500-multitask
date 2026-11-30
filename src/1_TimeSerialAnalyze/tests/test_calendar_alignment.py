@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).parents[1]))
 from ForecastModels import (
     FEATURES, ForecastModel, complete_cutoffs, load_model, predict_closes,
     predict_xgboost, save_model,
@@ -70,7 +70,7 @@ class CalendarAlignmentTests(unittest.TestCase):
         self.assertLess(int(rows[-1]) + 5, len(history))
 
     def test_checkpoint_alignment_is_required_and_saved(self):
-        with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parent) as directory:
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as directory:
             path = Path(directory) / "model.pt"
             torch.save({"features": FEATURES}, path)
             with self.assertRaisesRegex(ValueError, "predates"):

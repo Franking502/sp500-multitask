@@ -14,7 +14,7 @@ import pandas as pd
 from ForecastModels import FEATURES, LOOKBACK, LSTM_SETTINGS
 
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(".")
 OUTPUT = ROOT / "reports/1_TimeSerialAnalyze"
 BLUE, ORANGE, GREEN = "#376a9f", "#bf762b", "#087f75"
 INK, GRAY = "#26384b", "#dce4ec"

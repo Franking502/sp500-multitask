@@ -21,8 +21,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = next(p for p in [Path(__file__).resolve(), *Path(__file__).resolve().parents]
-            if (p / "data" / "SP500_daily.csv").exists())
+ROOT = Path(".")
 PRICE_FILE = ROOT / "data/SP500_daily.csv"
 
 # ---------------------------------------------------------------- 参数

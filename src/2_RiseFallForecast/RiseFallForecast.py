@@ -22,7 +22,7 @@ from sklearn.preprocessing import StandardScaler
 from xgboost import XGBClassifier
 
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(".")
 DEFAULT_INPUT = REPO_ROOT / "data" / "processed" / "sp500_features.csv"
 DEFAULT_OUTPUT = REPO_ROOT / "reports" / "2_RiseFallForecast"
 FEATURES = ["log_ret_lag_1", "ma_ratio_20", "vol_21_ann"]

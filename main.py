@@ -36,7 +36,7 @@ for _stream in (sys.stdout, sys.stderr):
     except (AttributeError, OSError):
         pass
 
-PROJECT_ROOT = Path(__file__).resolve().parent
+PROJECT_ROOT = Path(".")
 SRC = PROJECT_ROOT / "src"
 PYTHON = sys.executable
 
@@ -127,7 +127,6 @@ def build_modules(horizon: int) -> list[Module]:
             Step(
                 "Q-Learning + PPO 训练与回测",
                 SRC / "4_Long_termBenefits" / "run.py",
-                cwd=SRC / "4_Long_termBenefits",
             ),
         ),
         (reports / "4_Long-termBenefits" / "test_metrics.csv",),
@@ -144,8 +143,8 @@ def build_modules(horizon: int) -> list[Module]:
             ),
         ),
         (
-            SRC / "5_VolatilityModelingAndForecasting" / "Outcome" / "summary.md",
-            SRC / "5_VolatilityModelingAndForecasting" / "Outcome" / "forecast_metrics.csv",
+            PROJECT_ROOT / "reports" / "5_VolatilityModelingAndForecasting" / "summary.md",
+            PROJECT_ROOT / "reports" / "5_VolatilityModelingAndForecasting" / "forecast_metrics.csv",
         ),
     )
 
@@ -274,7 +273,7 @@ def write_summary(results: list[ModuleResult]) -> Path:
         "# 运行汇总",
         "",
         f"- 时间：{time.strftime('%Y-%m-%d %H:%M:%S')}",
-        f"- Python：`{PYTHON}`",
+        f"- Python：`{Path(PYTHON).name}`",
         "",
         "| 模块 | 状态 | 耗时 | 主要产出 |",
         "|---|---:|---:|---|",
