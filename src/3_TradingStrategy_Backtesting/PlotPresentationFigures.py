@@ -22,6 +22,7 @@ import logging
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
 import numpy as np
 import pandas as pd
 from matplotlib.patches import FancyArrowPatch, Rectangle
@@ -32,8 +33,16 @@ from StrategyRules import (NAMES, ROOT, build_positions, load_market, load_signa
 
 logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)  # 中文字体无 bold 字重时不刷屏
 
+# 中文字体：按平台顺序探测，Windows 缺 PingFang 时回落到雅黑/黑体，避免图上出现方块
+_CANDS = ["PingFang SC", "Microsoft YaHei", "SimHei", "Heiti SC",
+          "Arial Unicode MS", "Noto Sans CJK SC", "Source Han Sans SC"]
+_AVAIL = {f.name for f in font_manager.fontManager.ttflist}
+_CN = next((f for f in _CANDS if f in _AVAIL), None)
+if _CN is None:
+    print("警告：未找到可用中文字体，图中中文可能显示为方块")
+
 plt.rcParams.update({
-    "font.sans-serif": ["PingFang SC", "Arial Unicode MS", "Heiti SC"],
+    "font.sans-serif": ([_CN] if _CN else []) + ["DejaVu Sans"],
     "axes.unicode_minus": False,
     "axes.edgecolor": "#B9C2CF",
     "axes.labelcolor": "#333333",

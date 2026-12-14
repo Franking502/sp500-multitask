@@ -27,12 +27,13 @@ import numpy as np
 import pandas as pd
 
 from BacktestEngine import net_returns, equity, drawdown, perf, perf_table, trades_table
-from StrategyRules import (PARAMS, NAMES, SIGNAL_FILE, ROOT, build_positions,
+from StrategyRules import (PARAMS, NAMES, PRICE_FILE, SIGNAL_FILE, ROOT, build_positions,
                            load_market, load_signal, read_signal, signal_summary)
 
 
 def sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    """按内容算指纹。先统一换行符，避免 Windows(CRLF) 与 macOS/Linux(LF) 算出不同的哈希。"""
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def clean(obj):
@@ -92,12 +93,12 @@ def main() -> None:
         "params": PARAMS,
         "signal": {**{k: (round(v, 4) if isinstance(v, float) else v)
                       for k, v in signal_summary().items()},
-                   "source": str(SIGNAL_FILE.relative_to(ROOT)),
+                   "source": SIGNAL_FILE.relative_to(ROOT).as_posix(),
                    "no_signal_days": [str(d.date()) for d in
                                       close.index[mask].difference(pd.Index(read_signal()["signal_date"]))],
                    "note": "无信号的交易日按空仓处理；持仓率按有信号的交易日统计"},
-        "data_sha256": {str(Path("data/SP500_daily.csv")): sha256(ROOT / "data/SP500_daily.csv"),
-                        str(SIGNAL_FILE.relative_to(ROOT)): sha256(SIGNAL_FILE)},
+        "data_sha256": {PRICE_FILE.relative_to(ROOT).as_posix(): sha256(PRICE_FILE),
+                        SIGNAL_FILE.relative_to(ROOT).as_posix(): sha256(SIGNAL_FILE)},
     }
 
     strategies = {}

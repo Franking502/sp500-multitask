@@ -22,7 +22,7 @@
     "holding_rate": 0.954,
     "start": "2022-05-11",
     "end": "2026-11-12",
-    "source": "reports\\2_RiseFallForecast\\signals\\test_signals.csv",
+    "source": "reports/2_RiseFallForecast/signals/test_signals.csv",
     "no_signal_days": [
       "2023-05-24",
       "2026-11-13"
@@ -30,8 +30,8 @@
     "note": "无信号的交易日按空仓处理；持仓率按有信号的交易日统计"
   },
   "data_sha256": {
-    "data\\SP500_daily.csv": "e7db9d6369cd53259ea3b68fae201515a9f226c7ba702bb344cfcad92cf7b3f8",
-    "reports\\2_RiseFallForecast\\signals\\test_signals.csv": "e6342de2cf34e183e1ec4153c609a9821d87145370832b1d0778680edf1d8c83"
+    "data/SP500_daily.csv": "35fde9d7cd2cf73579f720f8bb927bc41ac67e2b04211000db99fa62d5604c1c",
+    "reports/2_RiseFallForecast/signals/test_signals.csv": "32eef7d3404a7aed21559eba306283dc5b32bcf01ce5bd9973cdcece20f816dd"
   },
   "strategies": {
     "A": {
