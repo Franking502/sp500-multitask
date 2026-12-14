@@ -339,16 +339,7 @@ uv run python src/5_VolatilityModelingAndForecasting/run_analysis.py --csv data/
 
 ---
 
-## 五、风险与应对
-
-- **数据不足 30 年**：若免费源仅覆盖较短区间，用 SPY 替代并说明；或使用多源拼接（需对齐复权方式）。
-- **预测 R² 过低**：股票价格预测 R² 低于 0.5 是常见的，不必强行美化；重点讨论模型是否优于 naive 基准。
-- **RL 不收敛**：降级为 Q-table 或直接以“策略模块”的监督学习回测作为长期收益分析，RL 作为扩展尝试报告。
-- **GitHub 协作冲突**：每人只在个人分支修改自己负责的 notebook 和 `src/` 中自己的文件；共享文件（如 `features.py`）由成员 1 统一维护，其他人通过 PR 提修改。
-
----
-
-## 六、模块 A 接口说明（`src/0_DataPreprocessing/`）
+## 五、模块 A 接口说明（`src/0_DataPreprocessing/`）
 
 ### 1. 数据预处理 `DataPreprocessing.py`
 
@@ -389,3 +380,4 @@ features = fe.build()       # 一体化特征矩阵（默认 29 个特征，已�
 - 命令行：`python src/0_DataPreprocessing/DataDescription.py`，输出 `data/processed/sp500_features.csv`。
 - 每个方法都接受 `series` 参数，可脱离 `self.data` 单独计算，例如 `fe.rsi(14, other_close)`。
 
+```
