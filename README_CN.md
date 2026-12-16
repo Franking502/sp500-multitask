@@ -38,22 +38,12 @@ sp500-multitask/
 uv sync
 ```
 
-首次运行会创建 `.venv`、准备 Python 3.13 并安装全部依赖。之后可以：
-
-- 直接使用 `uv run python ...`（推荐，不需要激活环境）；
-- 或先激活虚拟环境：
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-python ...
-```
-
 ### 运行说明
 
 根目录的 `main.py` 会按顺序调用 1–5 模块，并汇总结果：
 
 ```powershell
-# 运行全部模块（约 3 分钟，模块 4 的 RL 训练最慢）
+# 运行全部模块
 uv run python main.py
 
 # 跳过模块 4
@@ -315,19 +305,7 @@ uv run python src/5_VolatilityModelingAndForecasting/run_analysis.py --csv data/
 
 ---
 
-## 三、时间线与协作节点
-
-| 阶段 | 时间 | 关键动作 |
-|------|------|----------|
-| Day 1 | 环境与数据 | 组长建仓库、pyproject.toml、uv sync 验证；成员 1 下载数据并推送 raw 数据 |
-| Day 2–3 | 模块并行启动 | 成员 1 完成 EDA 和 features.py；成员 2/3 开始建模；成员 4/5 阅读数据与设计 |
-| Day 4–5 | 中期检查 | 各模块提交初版 notebook；统一特征接口；确定最终预测窗口 |
-| Day 6–7 | 整合与调优 | 成员 2 输出指定窗口预测；成员 4 用分类信号跑回测；成员 5 完成 RL 训练 |
-| Day 8 | 汇总报告 | 全员审阅 notebook；组长整合 README 和最终报告；录制演示 |
-
----
-
-## 四、评价指标汇总
+## 三、评价指标汇总
 
 | 模块 | 指标 |
 |------|------|
@@ -339,7 +317,7 @@ uv run python src/5_VolatilityModelingAndForecasting/run_analysis.py --csv data/
 
 ---
 
-## 五、模块 A 接口说明（`src/0_DataPreprocessing/`）
+## 四、模块 A 接口说明（`src/0_DataPreprocessing/`）
 
 ### 1. 数据预处理 `DataPreprocessing.py`
 
@@ -379,5 +357,3 @@ features = fe.build()       # 一体化特征矩阵（默认 29 个特征，已�
 - 也兼容函数式调用：`build_features(df)`（即 README 中约定的入口）。
 - 命令行：`python src/0_DataPreprocessing/DataDescription.py`，输出 `data/processed/sp500_features.csv`。
 - 每个方法都接受 `series` 参数，可脱离 `self.data` 单独计算，例如 `fe.rsi(14, other_close)`。
-
-```
